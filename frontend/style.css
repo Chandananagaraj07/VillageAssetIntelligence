@@ -1,0 +1,873 @@
+
+/* =====================================================
+   VAIS — VILLAGE ASSET INTELLIGENCE SYSTEM
+   Modern Government Dashboard UI
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+    --navy: #102b46;
+    --navy-light: #193e60;
+    --blue: #2878b9;
+    --teal: #16a69a;
+    --teal-light: #e4f6f3;
+    --background: #f3f6fa;
+    --white: #ffffff;
+    --text: #24364b;
+    --muted: #8290a1;
+    --border: #e7edf3;
+    --green: #15966b;
+    --orange: #e69a38;
+    --red: #d95757;
+    --shadow: 0 5px 24px rgba(27, 55, 85, 0.055);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "DM Sans", sans-serif;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* =====================================================
+   LOGIN SCREEN
+===================================================== */
+
+.login-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at top right, #d8eeed, transparent 40%),
+        linear-gradient(135deg, #edf3f8, #f7f9fc);
+}
+
+.login-card {
+    background: var(--white);
+    width: 430px;
+    max-width: 100%;
+    padding: 45px 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 65px rgba(16, 43, 70, 0.12);
+    border: 1px solid rgba(255,255,255,.8);
+}
+
+.login-card h1 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 43px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: var(--navy);
+    text-align: center;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 8px 0 38px;
+    letter-spacing: .5px;
+}
+
+.login-card h2 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 21px;
+    color: var(--navy);
+    margin-bottom: 22px;
+}
+
+.login-card label,
+form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 17px 0 8px;
+    color: #40536a;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.login-card button {
+    width: 100%;
+    margin-top: 25px;
+}
+
+#loginMessage {
+    margin-top: 15px;
+    font-size: 13px;
+    color: var(--red);
+    text-align: center;
+}
+
+/* =====================================================
+   APPLICATION LAYOUT
+===================================================== */
+
+.app-container {
+    display: none;
+    min-height: 100vh;
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar {
+    width: 255px;
+    background: linear-gradient(180deg, #102b46 0%, #153b5b 100%);
+    color: white;
+    padding: 27px 17px 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 100;
+    box-shadow: 5px 0 25px rgba(16, 43, 70, .08);
+}
+
+.brand {
+    padding: 10px 12px 30px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.brand h2 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #ffffff;
+}
+
+.brand p {
+    font-size: 11px;
+    color: #b5c9dc;
+    margin-top: 7px;
+    letter-spacing: .4px;
+}
+
+.sidebar nav {
+    margin-top: 30px;
+}
+
+.sidebar nav::before {
+    content: "MAIN MENU";
+    display: block;
+    color: #8099af;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    padding: 0 13px 14px;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #c3d2df;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all .25s ease;
+    border: 1px solid transparent;
+}
+
+.sidebar nav a::before {
+    width: 25px;
+    margin-right: 10px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.sidebar nav a[data-section="dashboard"]::before {
+    content: "▦";
+}
+
+.sidebar nav a[data-section="assets"]::before {
+    content: "▤";
+}
+
+.sidebar nav a[data-section="add-asset"]::before {
+    content: "＋";
+}
+
+.sidebar nav a[data-section="map"]::before {
+    content: "⌖";
+}
+
+.sidebar nav a[data-section="maintenance"]::before {
+    content: "⚙";
+}
+
+.sidebar nav a[data-section="analytics"]::before {
+    content: "▥";
+}
+
+.sidebar nav a[data-section="reports"]::before {
+    content: "▧";
+}
+
+.sidebar nav a:hover {
+    background: rgba(255,255,255,.09);
+    color: white;
+    transform: translateX(3px);
+}
+
+.sidebar nav a.active {
+    background: linear-gradient(90deg, #167e91, #159e9a);
+    color: white;
+    box-shadow: 0 5px 15px rgba(15, 158, 154, .2);
+    border-color: rgba(255,255,255,.12);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #8fa8bd;
+    font-size: 10px;
+    text-align: center;
+    padding: 18px 5px 10px;
+    border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.logout-button {
+    width: 100%;
+    background: rgba(220, 83, 83, .14);
+    color: #ffc3c3;
+    border: 1px solid rgba(255,255,255,.09);
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.logout-button:hover {
+    background: #bd4949;
+    color: white;
+}
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
+.main-content {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 30px 36px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--white);
+    padding: 23px 28px;
+    border-radius: 13px;
+    margin-bottom: 32px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.topbar h1 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.admin-label {
+    background: var(--teal-light);
+    color: #087e76;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid #d1efea;
+}
+
+/* =====================================================
+   PAGE SECTIONS
+===================================================== */
+
+.page-section {
+    animation: fadeIn .35s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-section > h2 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 23px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =====================================================
+   STATISTIC CARDS
+===================================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 19px;
+    margin-bottom: 27px;
+}
+
+.stat-card {
+    position: relative;
+    background: white;
+    padding: 24px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(27,55,85,.1);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    right: -22px;
+    top: -22px;
+    border-radius: 50%;
+    background: rgba(22,166,154,.07);
+}
+
+.stat-card:nth-child(1) {
+    border-top: 3px solid #2878b9;
+}
+
+.stat-card:nth-child(2) {
+    border-top: 3px solid #16a69a;
+}
+
+.stat-card:nth-child(3) {
+    border-top: 3px solid #e69a38;
+}
+
+.stat-card:nth-child(4) {
+    border-top: 3px solid #8265c8;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    margin-top: 13px;
+    margin-bottom: 0;
+    color: var(--navy);
+}
+
+/* =====================================================
+   PANELS
+===================================================== */
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+}
+
+.panel h3 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.panel > p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =====================================================
+   FORMS
+===================================================== */
+
+form.panel {
+    max-width: 780px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dfe6ed;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    background: #fbfcfe;
+    color: var(--text);
+    transition: .2s;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #b7c8d8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--teal);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(22,166,154,.09);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+::placeholder {
+    color: #a5b0bd;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+button {
+    background: linear-gradient(135deg, #236c9c, #167f91);
+    color: white;
+    border: none;
+    padding: 12px 21px;
+    margin-top: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #174d77, #106c79);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(22,105,145,.15);
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#formMessage,
+#maintenanceMessage {
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =====================================================
+   ASSET TABLE
+===================================================== */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 650px;
+}
+
+th,
+td {
+    padding: 15px 16px;
+    text-align: left;
+    border-bottom: 1px solid #edf1f5;
+    font-size: 12px;
+}
+
+th {
+    background: #f4f7fa;
+    color: #61748a;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    font-weight: 800;
+}
+
+th:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+th:last-child {
+    border-radius: 0 8px 8px 0;
+}
+
+td {
+    color: #526477;
+}
+
+tbody tr {
+    transition: background .2s;
+}
+
+tbody tr:hover {
+    background: #f7fafc;
+}
+
+#searchAsset {
+    margin-bottom: 18px;
+    max-width: 380px;
+    background: white;
+}
+
+#assetTableBody button,
+#maintenanceTableBody button {
+    padding: 8px 12px;
+    margin: 2px;
+    font-size: 11px;
+    border-radius: 6px;
+}
+
+#assetTableBody button[data-action="delete"],
+#maintenanceTableBody button[data-action="delete"] {
+    background: #fff0f0;
+    color: #c34e4e;
+    border: 1px solid #f5dada;
+}
+
+#assetTableBody button[data-action="delete"]:hover,
+#maintenanceTableBody button[data-action="delete"]:hover {
+    background: #c34e4e;
+    color: white;
+}
+
+#assetTableBody button[data-action="edit"] {
+    background: #eaf3fb;
+    color: #286b9f;
+    border: 1px solid #d7e7f5;
+}
+
+#assetTableBody button[data-action="edit"]:hover {
+    background: #286b9f;
+    color: white;
+}
+
+/* =====================================================
+   ANALYTICS
+===================================================== */
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.charts-grid .panel {
+    height: 360px;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.charts-grid .panel:last-child {
+    grid-column: span 2;
+}
+
+.charts-grid canvas {
+    width: 100% !important;
+    height: 270px !important;
+}
+
+/* =====================================================
+   VILLAGE MAP
+===================================================== */
+
+#assetMap {
+    width: 100%;
+    height: 510px;
+    border-radius: 11px;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    z-index: 1;
+}
+
+.map-description {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#mapMessage {
+    margin-top: 15px;
+    color: #167f91;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.map-note {
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.leaflet-popup-content {
+    line-height: 1.7;
+    font-size: 12px;
+}
+
+.leaflet-popup-content strong {
+    color: var(--navy);
+}
+
+/* =====================================================
+   MAINTENANCE
+===================================================== */
+
+#maintenanceForm {
+    max-width: 780px;
+}
+
+#maintenanceForm label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 16px 0 8px;
+}
+
+#maintenanceForm input,
+#maintenanceForm select,
+#maintenanceForm textarea {
+    width: 100%;
+}
+
+#maintenance .stats-grid {
+    margin-bottom: 26px;
+}
+
+#maintenanceTableBody select {
+    min-width: 125px;
+    padding: 9px;
+    font-size: 11px;
+    background: white;
+}
+
+/* =====================================================
+   REPORTS
+===================================================== */
+
+#reportSummary {
+    margin-top: 22px;
+    line-height: 2.2;
+    color: #526477;
+    font-size: 13px;
+}
+
+#reportSummary strong {
+    color: var(--navy);
+}
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #edf1f5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #b9c7d5;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8299ad;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 1150px) {
+    .main-content {
+        padding: 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        margin-left: 210px;
+        width: calc(100% - 210px);
+        padding: 20px;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .charts-grid .panel:last-child {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    .brand {
+        padding: 5px 10px 15px;
+    }
+
+    .brand h2 {
+        font-size: 25px;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 15px;
+    }
+
+    .sidebar nav::before {
+        width: 100%;
+        padding-bottom: 5px;
+    }
+
+    .sidebar nav a {
+        margin: 0;
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .sidebar nav a::before {
+        display: none;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .logout-button {
+        margin-top: 12px;
+    }
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 19px;
+        margin-bottom: 22px;
+    }
+
+    .topbar h1 {
+        font-size: 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    #assetMap {
+        height: 390px;
+    }
+
+    .login-card {
+        padding: 30px 23px;
+    }
+
+    .charts-grid .panel {
+        height: 330px;
+    }
+}
